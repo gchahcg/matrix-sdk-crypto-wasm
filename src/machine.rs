@@ -271,6 +271,8 @@ impl OlmMachine {
         };
 
         let inner = builder.build().await?;
+        #[cfg(feature = "msc4350-test-membership-check")]
+        inner.set_impersonator_membership_check(Some(Arc::new(|_, _| Box::pin(async { true }))));
         Ok(OlmMachine { inner, tracing_subscriber })
     }
 

@@ -56,6 +56,9 @@ crate-type = ["cdylib"]
 [features]
 default = ["qrcode"]
 qrcode = ["matrix-sdk-crypto/qrcode", "dep:matrix-sdk-qrcode"]
+# MSC4350 testing only: treat every user as a member of every room for the MSC4350 impersonator membership check.
+# The crypto crate rejects impersonation without a check, and nothing in this crate can provide a real one yet.
+msc4350-test-membership-check = []
 
 [dependencies]
 console_error_panic_hook = "0.1.7"
